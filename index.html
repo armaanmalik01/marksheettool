@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Registry | Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Outfit:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+
+    <style>
+        :root {
+            --primary-grad: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+            --glass-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top right, #e0e7ff, #f3f4f6);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0;
+            padding: 20px;
+            display: grid;
+        }
+
+        h5,
+        .modal-title {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        /* Responsive Floating Button */
+        .btn-create {
+            background: var(--primary-grad);
+            border: none;
+            padding: 16px 32px;
+            color: white;
+            font-weight: 600;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(99, 102, 241, 0.3);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-create:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 25px -5px rgba(99, 102, 241, 0.4);
+            color: white;
+        }
+
+        /* Stylish Modal */
+        .modal-content {
+            border: none;
+            border-radius: 24px;
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: #f8fafc;
+            border-bottom: 1px solid #f1f5f9;
+            padding: 1.5rem 2rem;
+        }
+
+        .form-label {
+            font-weight: 600;
+            font-size: 0.875rem;
+            color: #475569;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-label i {
+            color: #6366f1;
+            font-size: 1.1rem;
+        }
+
+        .form-control {
+            border: 2px solid #e2e8f0;
+            border-radius: 12px;
+            padding: 12px 16px;
+            transition: all 0.2s;
+        }
+
+        .form-control:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        /* Responsive Photo Preview */
+        #preview-wrapper {
+            position: relative;
+            display: none;
+            width: fit-content;
+        }
+
+        #preview-container {
+            width: 100px;
+            height: 100px;
+            object-fit: cover;
+            border-radius: 16px;
+            border: 3px solid white;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-top: 15px;
+        }
+
+        .btn-submit {
+            background: var(--primary-grad);
+            border: none;
+            border-radius: 12px;
+            padding: 12px 24px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 576px) {
+            .modal-dialog {
+                margin: 10px;
+            }
+
+            .btn-create {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+
+        .config {
+            background-color: #fff;
+            padding: 1rem;
+            margin: 1rem 0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="center-container w-100">
+        <div class="center-container config">
+            <p class="text-center fw-bold text-uppercase"><i class="bi bi-sliders"></i> Configration</p>
+            <div class="row g-3">
+                <div class="col-12">
+                    <label class="form-label"><i class="bi bi-house"></i> SCHOOL NAME</label>
+                    <input id="school_name" value="JAMIA SUNNAT IMDADUL ULOOM MATEHNA KHANDSARI SIDDHARTH NAGAR"
+                        type="text" name="SCHOOL_NAME" class="form-control" placeholder="Enter School/Collage Name"
+                        required>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label"><i class="bi bi-upc-scan"></i> MADARSA CODE</label>
+                    <input id="school_code" value="154/15404/154100119" type="text" name="MADARSA_CODE"
+                        class="form-control" placeholder="Enter Madarsa Code" required>
+                </div>
+            </div>
+        </div>
+        <button type="button" class="btn btn-primary btn-create shadow" data-bs-toggle="modal"
+            data-bs-target="#createModal">
+            <i class="bi bi-plus-circle-fill"></i>
+            <span>Create MarkSheet</span>
+        </button>
+    </div>
+
+    <div class="modal fade" id="createModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title d-flex align-items-center">
+                        <i class="bi bi-shield-check text-primary me-2"></i>
+                        Created By Er. Arman
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form id="studentForm">
+                        <div class="row g-3">
+                            <div class="col-12">
+                                <label class="form-label"><i class="bi bi-person-badge"></i> Full Name</label>
+                                <input type="text" name="fullName" class="form-control" placeholder="Enter student name"
+                                    required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label"><i class="bi bi-gender-female"></i> Mother's Name</label>
+                                <input type="text" name="motherName" class="form-control" placeholder="Mother's name"
+                                    required>
+                            </div>
+
+                            <div class="col-md-6">
+                                <label class="form-label"><i class="bi bi-gender-male"></i> Father's Name</label>
+                                <input type="text" name="fatherName" class="form-control" placeholder="Father's name"
+                                    required>
+                            </div>
+
+                            <div class="col-md-12">
+                                <label class="form-label"><i class="bi bi-calendar"></i> Passing Year</label>
+                                <input type="text" name="passingYear" class="form-control" placeholder="Ex - May 2019 "
+                                    required>
+                            </div>
+
+                            <div class="col-12">
+                                <label class="form-label justify-content-between">
+                                    <span><i class="bi bi-camera-fill"></i> Profile Photo</span>
+                                    <span class="badge bg-light text-muted border fw-normal">Optional</span>
+                                </label>
+                                <input type="file" id="imageInput" name="studentPhoto" class="form-control"
+                                    accept="image/*" required>
+                                <div id="preview-wrapper">
+                                    <img id="preview-container" src="#" alt="Preview">
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 p-4 pt-0">
+                    <button type="button" class="btn btn-link text-muted text-decoration-none"
+                        data-bs-dismiss="modal">Discard</button>
+                    <button type="submit" form="studentForm" class="btn btn-primary btn-submit px-4">
+                        Save Record
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const imageInput = document.getElementById('imageInput');
+        const preview = document.getElementById('preview-container');
+        const previewWrapper = document.getElementById('preview-wrapper');
+
+
+        // constants    deafault
+
+        const CONFIG = {
+            SCHOOL_NAME: "JAMIA SUNNAT IMDADUL ULOOM MATEHNA KHANDSARI SIDDHARTH NAGAR",
+            PRAC_MARK: 30,
+            MADARSA_CODE: "154/15404/154100119",
+            MAX_MARKS: 100,
+        }
+
+        function genrateMarks() {
+            const marks = {
+                'Theology Sunni': getRandomInRange(30, 65),
+                'Arabic Literature': getRandomInRange(30, 65),
+                'Urdu Literature': getRandomInRange(30, 65),
+                'General English': getRandomInRange(30, 65),
+                'Science': getRandomInRange(30, 65)
+            }
+            return marks;
+        }
+
+        function generateRoll() {
+            const min = 1000000000;
+            const max = 9999999999;
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+
+        function getRandomInRange(min, max) {
+            // Formula: Math.floor(Math.random() * (max - min + 1)) + min
+            return Math.floor(Math.random() * (max - min + 1)) + min;
+        }
+
+        /**
+            * Calculates the academic division based on marks obtained.
+            * @param {number} obtainedMarks - The total marks scored by the student.
+            * @returns {object} - An object containing percentage and division.
+        */
+        function calculateDivision(obtainedMarks) {
+            const MAX_MARKS = 500;
+
+            // Safety check: ensure input is valid
+            if (obtainedMarks < 0 || obtainedMarks > MAX_MARKS) {
+                return { error: "Invalid marks. Must be between 0 and 500." };
+            }
+
+            const percentage = (obtainedMarks / MAX_MARKS) * 100;
+            let division = "";
+
+            if (percentage >= 75) {
+                division = "First Division";
+            } else if (percentage >= 60) {
+                division = "Second Division";
+            } else if (percentage >= 45) {
+                division = "Third Division";
+            } else if (percentage >= 33) {
+                division = "Fail";
+            } else {
+                division = "Fail";
+            }
+
+            return {
+                obtained: obtainedMarks,
+                percent: percentage.toFixed(2) + "%",
+                result: division
+            };
+        }
+
+
+        function getHindiDate(dateString) {
+            // Parse the string (e.g., "May 2019") into a Date object
+            const date = new Date(dateString);
+
+            // Check if the date is valid to avoid errors
+            if (isNaN(date.getTime())) {
+                return "Invalid Date";
+            }
+
+            // Use Intl.DateTimeFormat for Hindi (hi-IN)
+            const formatter = new Intl.DateTimeFormat('hi-IN', {
+                month: 'long',
+                year: 'numeric'
+            });
+
+            return formatter.format(date);
+        }
+
+
+        function MakeSheet(data) {
+
+            const school_name = document.getElementById("school_name").value;
+            const school_code = document.getElementById("school_code").value;
+
+            const output = {
+                name: data.fullName,
+                fname: data.fatherName,
+                mname: data.motherName,
+                pic: data.studentPhoto?.blobUrl,
+                roll: generateRoll(),
+                marks: genrateMarks(),
+                division: function () {
+                    let total = 0;
+                    for (let i in this.marks) {
+                        total += this.marks[i] + 30
+                    }
+                    return total
+                },
+                PASSING_YEAR: data.passingYear,
+                PASSING_YEAR_HI: getHindiDate(data.passingYear),
+                school_code: school_code ? school_code : CONFIG.MADARSA_CODE,
+                school_name: school_name ? school_name : CONFIG.SCHOOL_NAME
+            }
+            template(output);
+        }
+
+
+        // Handle Image Preview
+        imageInput.addEventListener('change', function () {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function (e) {
+                    preview.src = e.target.result;
+                    previewWrapper.style.display = 'block';
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // Handle Form Submission
+        document.getElementById('studentForm').addEventListener('submit', function (e) {
+            e.preventDefault();
+
+            const formData = new FormData(this);
+            const data = {};
+
+            formData.forEach((value, key) => {
+                if (key === 'studentPhoto' && value instanceof File && value.size > 0) {
+                    // Create Blob URL for logging
+                    const blobUrl = URL.createObjectURL(value);
+                    data[key] = {
+                        name: value.name,
+                        type: value.type,
+                        size: (value.size / 1024).toFixed(2) + " KB",
+                        blobUrl: blobUrl
+                    };
+                } else if (key !== 'studentPhoto') {
+                    data[key] = value;
+                }
+            });
+
+
+            MakeSheet(data);
+
+            // Cleanup
+            this.reset();
+            previewWrapper.style.display = 'none';
+            bootstrap.Modal.getInstance(document.getElementById('createModal')).hide();
+        });
+
+
+
+        function template(data) {
+            console.log(data);
+
+            const temp = `<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${data.name}</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            padding: 10px;
+            font-family: "Calibri";
+        }
+
+        .print-container {
+            width: 210mm;
+            height: 297mm;
+            padding: 2mm;
+            box-sizing: border-box;
+            overflow: hidden;
+            border: 1px solid rgba(159, 32, 32, 0.992);
+        }
+
+        .print-page {
+            position: relative;
+        }
+
+        #person {
+                width: 80px;
+                 height: 60px;
+                position: absolute;
+                 top: 9%;
+                    right: 5%;
+                    filter: blur(1.5px) grayscale();
+                 object-fit: fill;
+        }
+
+        #student-id {
+            position: absolute;
+            top: 16%;
+            right: 3%;
+        }
+        #student-id p {
+            font-weight: bold;
+            text-align: center;
+        }
+
+        #certificate-id {
+            position: absolute;
+            top: 16%;
+            left: 3%;
+        }
+        #certificate-id p {
+            text-align: center;
+            font-weight: bold;
+        }
+
+
+        table {
+            border-collapse: collapse;
+            text-align: center;
+            width: 100%;
+            margin: 5px 0;
+        }
+
+        th,
+        td {
+            border: 1px solid #000;
+            padding: 2px;
+        }
+
+        .marks p {
+            text-align: center;
+            font-weight: bold;
+            margin: 3px 0;
+        }
+        p {
+            text-align: justify;
+        }
+
+        span {
+            font-weight: bold;
+        }
+
+        @media print {
+            body {
+                padding: 0;
+            }
+
+            .print-container {
+                border: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="print-container">
+        <section class="print-page">
+            <img src="header.png" width="100%" />
+            <img src="${data.pic}" id="person" alt="" srcset="">
+            <div id="student-id">
+                <p>STUDENT ID : </p>
+                <p>18410011920${getRandomInRange(1000, 9999)}</p>
+            </div>
+            <div id="certificate-id">
+                <p>184210${getRandomInRange(1000, 9999)}</p>
+            </div>
+            <div>
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>ROLL NO.</th>
+                            <th>DISTT./CENTER/MADARSA CODE</th>
+                            <th>EXAM TYPE</th>
+                            <th>OPTIONAL SUBJECT</th>
+                            <th>STREAM</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>${data.roll}</td>
+                            <td>${data.school_code}</td>
+                            <td>REGULAR/FULL EXAM</td>
+                            <td>SCIENCE</td>
+                            <td>SUNNI</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+                <div class="certification-content">
+                    <p>
+                        प्रमाणित किया जाता है कि (This is to certify that) परिषद के अभिलेखानुसार (According to the
+                        Board's Record) -
+                        <span class="data-field">${data.name}</span>
+                        आत्मज/आत्मजा श्रीमती (Son/Daughter of Mrs.) - <span class="data-field">${data.mname}</span>
+                        एवं श्री (and Mr.) - <span class="data-field">${data.fname}</span>
+                        ने ${data.PASSING_YEAR_HI} की सीनियर सेकेंडरी (अरबी) परीक्षा मदरसा
+                        (Has passed SENIOR SECONDARY (ARABIC) Examination Year held in <span class="data-underline">
+                            ${data.PASSING_YEAR}
+                        </span> from Madarsa) -
+                        <span class="data-field">${data.school_name}</span>,
+                        से निम्न विवरणानुसार उत्तीर्ण की है (with the following details) -
+                    </p>
+                    <div class="marks">
+                        <p>
+                            Marks Obtained by the candidate in subject are as under
+                        </p>
+                        <table class="marks-table">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2" style="width: 8%;">क्रम. सं.<br>SR. NO</th>
+                                    <th rowspan="2" style="width: 25%;">विषय<br>Subject</th>
+                                    <th rowspan="2" style="width: 15%;">अधिकतम अंक<br>Max. Marks</th>
+                                    <th colspan="3">प्राप्तांक<br>MARKS OBTAINED</th>
+                                    <th rowspan="2">GRAND TOTAL &<br>RESULT</th>
+                                </tr>
+                                <tr>
+                                    <th>लिखित<br>THEORY<br>70</th>
+                                    <th>सत्रांक<br>SESSIONAL<br>30</th>
+                                    <th>योग<br>Total<br>100</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Theology Sunni</td>
+                                    <td>100</td>
+                                    <td>${data.marks['Theology Sunni']}</td>
+                                    <td>30</td>
+                                    <td>${data.marks['Theology Sunni'] + CONFIG.PRAC_MARK}</td>
+                                    <td rowspan="5" class="result-cell">
+                                        <strong>${data.division()}/500</strong><br><br>
+                                        PASSED<br>${calculateDivision(data.division()).result.toUpperCase()}
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Arabic Literature</td>
+                                    <td>100</td>
+                                    <td>${data.marks['Arabic Literature']}</td>
+                                    <td>30</td>
+                                    <td>${data.marks['Arabic Literature'] + CONFIG.PRAC_MARK}</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Urdu Literature</td>
+                                    <td>100</td>
+                                    <td>${data.marks['Urdu Literature']}</td>
+                                    <td>30</td>
+                                    <td>${data.marks['Urdu Literature'] + CONFIG.PRAC_MARK}</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>General English</td>
+                                    <td>100</td>
+                                    <td>${data.marks['General English']}</td>
+                                    <td>30</td>
+                                    <td>${data.marks['General English'] + CONFIG.PRAC_MARK}</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Science</td>
+                                    <td>100</td>
+                                    <td>${data.marks['Science']}</td>
+                                    <td>30</td>
+                                    <td>${data.marks['Science'] + CONFIG.PRAC_MARK}</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="footer">
+                    <img width="100%" src="footer1.png" alt="" srcset="">
+                    <img width="100%" src="footer2.png" alt="" srcset="">
+                </div>
+
+            </div>
+        </section>
+    </div>
+</body>
+
+</html>`;
+
+            const newtab = window.open('', '_blank');
+            newtab.document.write(temp);
+            newtab.document.close();
+
+            setTimeout(() => {
+                newtab.print();
+            }, 500);
+        }
+
+    </script>
+</body>
+
+</html>
